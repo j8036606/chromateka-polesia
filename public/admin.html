@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Админ-панель — Хроматека Полесья</title><meta name="robots" content="noindex,nofollow"><link rel="icon" href="/assets/icon.svg"><link rel="stylesheet" href="/assets/app.css"></head><body>
+<header><b>ХРОМАТЕКА · АДМИН</b><nav><a href="/">На сайт</a></nav></header>
+<main><h1>Админ-панель лаборатории</h1>
+<section id="login"><form id="lf"><label>Логин<input id="u" autocomplete="username"></label><label>Пароль<input id="p" type="password" autocomplete="current-password"></label><p><button class="btn">Войти</button></p><p id="err" class="err"></p></form></section>
+<section id="panel" hidden><p id="who"></p><p><button class="btn ghost" id="out">Выйти</button></p>
+<form id="rf"><label>Название<input id="n"></label><label>Тон<input id="t"></label><label>Фиксация<input id="f"></label><p><button class="btn">Добавить рецептуру</button></p></form>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Название</th><th>Тон</th><th>Фиксация</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></section></main>
+<footer>© <span data-year></span> ОАО «Полесье»</footer><script src="/assets/app.js"></script><script src="/assets/admin.js"></script></body></html>
