@@ -8,3 +8,6 @@ node_modules
 Thumbs.db
 
 .github/
+.git-credentials
+*.pem
+*.key
