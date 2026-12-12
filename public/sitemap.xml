@@ -1,7 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://chromateka-polesia.vercel.app/</loc></url>
-<url><loc>https://chromateka-polesia.vercel.app/machines</loc></url>
-<url><loc>https://chromateka-polesia.vercel.app/recipes</loc></url>
-<url><loc>https://chromateka-polesia.vercel.app/lab</loc></url>
+<url><loc>https://chromateka-polesia.vercel.app/</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://chromateka-polesia.vercel.app/machines</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://chromateka-polesia.vercel.app/recipes</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://chromateka-polesia.vercel.app/programs</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://chromateka-polesia.vercel.app/lab</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://chromateka-polesia.vercel.app/articles</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://chromateka-polesia.vercel.app/article-aktivnye-krasiteli</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://chromateka-polesia.vercel.app/article-defekty-krasheniya</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://chromateka-polesia.vercel.app/article-raschet-doz</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://chromateka-polesia.vercel.app/article-kontrol-kachestva</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://chromateka-polesia.vercel.app/article-voda-i-stoki</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://chromateka-polesia.vercel.app/article-energiya</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://chromateka-polesia.vercel.app/article-kontrollery</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://chromateka-polesia.vercel.app/calc</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://chromateka-polesia.vercel.app/glossary</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://chromateka-polesia.vercel.app/program9</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+<url><loc>https://chromateka-polesia.vercel.app/techsheet</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
 </urlset>

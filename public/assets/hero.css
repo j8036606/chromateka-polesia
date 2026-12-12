@@ -1,0 +1,50 @@
+.console{position:relative;margin:var(--s6) 0 var(--s7);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+ background:linear-gradient(158deg,#171f52 0%,#101636 60%,#0c1130 100%);box-shadow:var(--e3)}
+.console::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(680px 320px at 12% -12%,#0e9aa733,transparent 62%),radial-gradient(560px 300px at 92% 108%,#c22f4c2e,transparent 60%)}
+.console-head{position:relative;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;
+ padding:18px 20px;border-bottom:1px solid var(--line);background:#0d1233aa;backdrop-filter:blur(6px)}
+.console-head h2{margin:0;border:0;padding:0;color:#fff;font-size:22px}
+.console-head h2::after{display:none}
+.console-head .kicker{margin-bottom:4px}
+.console-body{position:relative;display:grid;gap:0;grid-template-columns:minmax(280px,340px) 1fr}
+.cx-panel{border-right:1px solid var(--line);padding:16px 18px 20px;background:#0b1030aa;max-height:none;overflow-y:auto}
+.cx-panel::-webkit-scrollbar{width:9px}
+.cx-panel::-webkit-scrollbar-track{background:#0a0e28}
+.cx-panel::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--turq),var(--indigo));border-radius:8px;border:2px solid #0a0e28}
+.cx-panel::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--amber),var(--madder))}
+.cx-group{margin-bottom:14px}
+.cx-group>span{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:8px}
+.cx-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;margin-bottom:11px}
+.cx-row label{grid-column:1/2;margin:0;font-size:12.5px;color:var(--dim);font-weight:600}
+.cx-row output{grid-column:2/3;font-family:var(--font-mono);font-size:12.5px;color:var(--amber);font-weight:700;font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
+.cx-row input[type=range]{grid-column:1/3;width:100%;accent-color:var(--turq);height:22px}
+.cx-row select{grid-column:1/3}
+.cx-sw{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--dim);margin:8px 0;cursor:pointer}
+.cx-sw input{width:16px;height:16px;accent-color:var(--turq)}
+.cx-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.cx-stage{padding:18px 20px 20px;min-width:0}
+.cx-svg{width:100%;height:auto;display:block;border-radius:14px;background:linear-gradient(170deg,#0e1436,#0a0e28);border:1px solid var(--line-soft)}
+.cx-flow{stroke-dasharray:10 14;animation:cxflow 2.4s linear infinite}
+@keyframes cxflow{to{stroke-dashoffset:-48}}
+.cx-noflow .cx-flow{animation:none;stroke-dasharray:none}
+.cx-out{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));margin-top:14px}
+.cx-cell{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:linear-gradient(155deg,#1a2158,#141a45)}
+.cx-cell span{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);font-weight:700}
+.cx-cell b{display:block;font-family:var(--font-display);font-size:23px;color:#fff;font-variant-numeric:tabular-nums;line-height:1.15;margin-top:3px}
+.cx-cell i{font-style:normal;font-size:11px;color:var(--dim)}
+.cx-notes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cx-note{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;border:1px solid}
+.cx-note.ok{color:#8fe0ac;border-color:#2e9e5b66;background:#2e9e5b1f}
+.cx-note.warn{color:#f5cd82;border-color:#e8a02066;background:#e8a0201f}
+.cx-note.bad{color:#ffa8b4;border-color:#d33a5266;background:#d33a521f}
+.cx-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:11.5px;color:var(--dim)}
+.cx-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media(max-width:960px){
+ .console-body{grid-template-columns:1fr}
+ .cx-panel{border-right:0;border-bottom:1px solid var(--line);max-height:none}
+ .cx-stage{padding:16px 14px 18px}
+ .console-head{padding:16px 14px}
+}
+@media(prefers-reduced-motion:reduce){.cx-flow{animation:none}}
+@media print{.console{break-inside:avoid}.cx-panel{display:none}.cx-svg{background:#fff;border:1px solid #000}}

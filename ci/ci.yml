@@ -1,0 +1,28 @@
+name: CI
+on:
+  push: {branches: [main]}
+  pull_request: {branches: [main]}
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Syntax and markup gate
+        run: node tools/check.mjs
+      - name: Build static pages
+        run: node build.mjs && node tools/postbuild.mjs
+      - name: Smoke test production server
+        run: |
+          node server.mjs &
+          SRV=$!
+          sleep 2
+          for p in / /machines /recipes /programs /lab /articles /calc /glossary /studio /api/machines /api/recipes; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:3000$p")
+            echo "$p -> $code"
+            test "$code" = "200"
+          done
+          curl -s -D- -o /dev/null http://127.0.0.1:3000/ | grep -qi "content-security-policy"
+          curl -s -X POST http://127.0.0.1:3000/api/recipes -H 'Content-Type: application/json' -d '{"name":"x","tone":"y"}' | grep -q '"auth"'
+          kill $SRV

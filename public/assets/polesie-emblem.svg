@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="ОАО Полесье — эмблема">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#141c46"/><stop offset="1" stop-color="#080c22"/></linearGradient>
+<linearGradient id="star" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#FF3B54"/><stop offset="0.55" stop-color="#E01F38"/><stop offset="1" stop-color="#A8112A"/></linearGradient>
+<linearGradient id="fire" x1="0.5" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#FFD86B"/><stop offset="0.5" stop-color="#FF8A2B"/><stop offset="1" stop-color="#FF3B54"/></linearGradient>
+<linearGradient id="bust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFE7C2"/></linearGradient>
+</defs>
+<rect width="64" height="64" rx="14" fill="url(#bg)"/>
+<rect x="1.2" y="1.2" width="61.6" height="61.6" rx="13" fill="none" stroke="#FF3B54" stroke-opacity="0.45" stroke-width="1.6"/>
+<path d="M32 3.2c2.4 5.2 6.6 6.6 5.6 11.4-.5 2.6-3 4.2-5.6 4.2s-5.1-1.6-5.6-4.2c-1-4.8 3.2-6.2 5.6-11.4z" fill="url(#fire)"/>
+<path d="M32 7.6c1.3 2.9 3.4 3.8 2.9 6.3-.3 1.5-1.6 2.4-2.9 2.4s-2.6-.9-2.9-2.4c-.5-2.5 1.6-3.4 2.9-6.3z" fill="#FFE9A8" opacity=".92"/>
+<path d="M32 16 L37.17 30.88 L52.93 31.20 L40.37 40.72 L44.93 55.80 L32 46.80 L19.07 55.80 L23.63 40.72 L11.07 31.20 L26.83 30.88 Z" fill="url(#star)" stroke="#FFC24B" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M33.4 25.6c-4.2 0-7 3.1-7 6.7 0 1.6.5 2.9 1.4 3.9l-2.2 1.5 2.6 1.1v2.5c-3.9 1.1-6.6 3.7-7.3 6.9h22.2c-.7-3.2-3.4-5.8-7.3-6.9v-8.1c0-4.2-1-8.5-2.4-8.5z" fill="url(#bust)"/>
+<circle cx="26.6" cy="32.4" r="1.15" fill="#0d1233"/>
+</svg>

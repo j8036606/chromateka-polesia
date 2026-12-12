@@ -1,0 +1,47 @@
+/* Технологический лист крашения: экран цеха + чистая печать A4 */
+.ts-controls{max-width:none;margin:var(--s4) 0}
+.ts-actions{display:flex;flex-wrap:wrap;gap:8px;margin:var(--s3) 0}
+#ts-doc{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);
+ padding:22px 24px;box-shadow:var(--e2);font-family:var(--font-body);font-size:13.5px;line-height:1.5}
+#ts-doc .ts-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;
+ border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:14px}
+#ts-doc .ts-org{font-family:var(--font-display);font-size:19px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+#ts-doc .ts-sub{font-size:12px;color:var(--ink-soft)}
+#ts-doc .ts-no{font-family:var(--font-mono);font-size:12.5px;text-align:right}
+#ts-doc h2{font-family:var(--font-display);font-size:15px;color:var(--ink);margin:16px 0 7px;padding:0;border:0;letter-spacing:.03em}
+#ts-doc h2::after{display:none}
+#ts-doc table{border-collapse:collapse;width:100%;background:#fff;color:var(--ink);font-size:12.5px}
+#ts-doc th,#ts-doc td{border:1px solid #00000055;padding:5px 7px;text-align:left;vertical-align:top}
+#ts-doc thead th{background:#EDE6D6;position:static;font-family:var(--font-display);font-size:12px}
+#ts-doc tbody tr:nth-child(even){background:#F7F3E9}
+#ts-doc .ts-meta{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:6px}
+#ts-doc .ts-meta div{border:1px solid #00000033;padding:6px 8px}
+#ts-doc .ts-meta span{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+#ts-doc .ts-meta b{font-family:var(--font-display);font-size:15px}
+#ts-doc .ts-warn{border:1px solid #B3261E;background:#FDECEA;padding:8px 10px;margin:10px 0;font-size:12.5px}
+#ts-doc .ts-ok{border:1px solid #2E7D4F;background:#EAF6EE;padding:8px 10px;margin:10px 0;font-size:12.5px}
+#ts-doc .ts-sign{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:20px}
+#ts-doc .ts-sign div{border-top:1px solid var(--ink);padding-top:5px;font-size:11.5px;color:var(--ink-soft)}
+#ts-doc .ts-chart{margin:10px 0;background:#fff;border:1px solid #00000033;border-radius:6px;padding:6px}
+#ts-doc .ts-chart svg{width:100%;height:auto;display:block}
+#ts-doc .ts-foot{margin-top:14px;border-top:1px solid #00000033;padding-top:8px;font-size:11px;color:var(--ink-soft)}
+#ts-doc .ts-chart [fill="#8f97c9"],#ts-doc .ts-chart [fill="#b9bfe4"],#ts-doc .ts-chart [fill="#eef0ff"]{fill:#3A342B}
+#ts-doc .ts-chart [stroke="#ffffff12"],#ts-doc .ts-chart [stroke="#ffffff0d"]{stroke:#00000018}
+@media(max-width:860px){#ts-doc{padding:16px 14px}#ts-doc .ts-no{text-align:left}}
+@page{size:A4 portrait;margin:14mm}
+@media print{
+ header,footer,#agent,.totop,.progress,.cmdk,#palette,.sig-toggle,.ts-link,.net-pill,.upd-btn,#alarm-strip,
+ .ts-controls,.ts-actions,.autosave-chip,.kicker,.cta,.skip,.stabs,.ctl,.spectral{display:none!important}
+ body{background:#fff!important;color:#000!important}
+ body::before,body::after{display:none!important}
+ main{max-width:none!important;padding:0!important;margin:0!important}
+ main>h1,main>.lead{display:none!important}
+ #ts-doc{border:0;box-shadow:none;padding:0;border-radius:0;font-size:10.5pt}
+ #ts-doc h2{font-size:11.5pt;margin:10pt 0 4pt}
+ #ts-doc table{font-size:9pt}
+ #ts-doc th,#ts-doc td{padding:3pt 4pt;border-color:#000}
+ #ts-doc thead{display:table-header-group}
+ #ts-doc tr{page-break-inside:avoid}
+ #ts-doc .ts-sign{page-break-inside:avoid}
+ #ts-doc .ts-chart{page-break-inside:avoid}
+}

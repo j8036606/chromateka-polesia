@@ -1,0 +1,48 @@
+.cmdk{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;border:1px solid var(--line);
+ background:#0d1233;color:var(--dim);border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px;cursor:pointer;
+ transition:border-color var(--tf),color var(--tf),background var(--tf)}
+.cmdk:hover{color:#fff;border-color:var(--turq);background:#0e9aa71a}
+.cmdk svg{width:15px;height:15px;flex:0 0 auto}
+.cmdk kbd{font-family:var(--font-mono);font-size:10px;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--faint)}
+#palette{border:0;padding:0;background:transparent;color:var(--txt);max-width:min(720px,94vw);width:100%;margin:auto}
+#palette::backdrop{background:rgba(6,9,26,.76);backdrop-filter:blur(6px)}
+#palette .pl-box{background:linear-gradient(170deg,#161d4d,#0c1130);border:1px solid var(--turq);border-radius:18px;
+ box-shadow:0 34px 90px #000c;overflow:hidden;display:flex;flex-direction:column;max-height:min(78vh,660px)}
+#palette .pl-top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);background:#0d1233}
+#palette .pl-top svg{width:18px;height:18px;color:var(--turq);flex:0 0 auto}
+#palette input{flex:1;border:0;background:transparent;color:#fff;font:inherit;font-size:16px;padding:4px 0;min-width:0}
+#palette input:focus{outline:none;border:0}
+#palette .pl-esc{border:1px solid var(--line);background:transparent;color:var(--faint);border-radius:6px;padding:3px 8px;font-family:var(--font-mono);font-size:10.5px;cursor:pointer}
+#palette .pl-list{overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:4px;min-height:120px}
+#palette .pl-list::-webkit-scrollbar{width:10px}
+#palette .pl-list::-webkit-scrollbar-track{background:#0a0e28}
+#palette .pl-list::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--turq),var(--indigo));border-radius:8px;border:2px solid #0a0e28}
+#palette .pl-list::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--amber),var(--madder))}
+#palette .pl-group{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);padding:10px 10px 4px;font-weight:700}
+#palette .pl-item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;text-align:left;
+ border:1px solid transparent;background:transparent;color:var(--txt);border-radius:11px;padding:9px 11px;cursor:pointer;font:inherit}
+#palette .pl-item:hover,#palette .pl-item.on{background:#0e9aa71f;border-color:#0e9aa766}
+#palette .pl-kind{font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+ border-radius:5px;padding:3px 7px;color:#04202a;background:var(--turq);white-space:nowrap}
+#palette .pl-kind.k-step{background:#c22f4c;color:#fff}
+#palette .pl-kind.k-prog{background:#e8a020;color:#231a00}
+#palette .pl-kind.k-art{background:#7fb069;color:#0d2110}
+#palette .pl-kind.k-term{background:#5a6b9e;color:#fff}
+#palette .pl-kind.k-app{background:#1f6fb2;color:#fff}
+#palette .pl-kind.k-def{background:#d33a52;color:#fff}
+#palette .pl-kind.k-chem{background:#b0348c;color:#fff}
+#palette .pl-kind.k-studio{background:#0e9aa7;color:#04202a}
+#palette .pl-tx{min-width:0}
+#palette .pl-t{display:block;font-weight:600;font-size:14px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#palette .pl-s{display:block;font-size:12px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#palette .pl-go{color:var(--faint);font-size:15px}
+#palette .pl-empty{padding:22px 16px;color:var(--dim);font-size:13.5px;text-align:center}
+#palette .pl-foot{display:flex;flex-wrap:wrap;gap:12px;padding:10px 16px;border-top:1px solid var(--line);background:#0d1233;font-size:11px;color:var(--faint)}
+#palette .pl-foot b{font-family:var(--font-mono);color:var(--dim);font-weight:600}
+@media(max-width:860px){
+ .cmdk{padding:7px 10px}
+ .cmdk .cmdk-t,.cmdk kbd{display:none}
+ #palette{max-width:100vw;margin:auto 0 0;align-self:flex-end}
+ #palette .pl-box{border-radius:18px 18px 0 0;max-height:86vh}
+}
+@media print{.cmdk,#palette{display:none!important}}

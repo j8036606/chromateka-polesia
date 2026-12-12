@@ -1,1 +1,21 @@
-{"name":"chromateka-polesia","private":true,"type":"module","engines":{"node":">=20"}}
+{
+  "name": "chromateka-polesia",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node tools/fonts.mjs && node tools/pwa-icons.mjs && node build.mjs && node tools/build-home.mjs && node tools/build-programs.mjs && node tools/build9.mjs && node tools/build-techsheet.mjs && node tools/build-search.mjs && node tools/postbuild.mjs && node tools/build-sw.mjs",
+    "dev": "node dev-server.mjs",
+    "start": "node server.mjs",
+    "check": "node tools/check.mjs",
+    "verify": "node tools/verify.mjs",
+    "fonts": "node tools/fonts.mjs",
+    "search": "node tools/build-search.mjs",
+    "smoke": "node tools/smoke.mjs",
+    "test": "node tools/check.mjs && node tools/verify.mjs && node tools/smoke.mjs",
+    "pwa": "node tools/pwa-icons.mjs && node tools/build-sw.mjs",
+    "techsheet": "node tools/build-techsheet.mjs"
+  }
+}

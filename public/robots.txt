@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /studio
 Disallow: /api/
 Sitemap: https://chromateka-polesia.vercel.app/sitemap.xml

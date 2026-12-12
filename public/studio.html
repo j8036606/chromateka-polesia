@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="view-transition" content="same-origin"><meta name="theme-color" content="#071411"><meta name="robots" content="noindex,nofollow">
+<title>Студия технолога — Хроматека Полесья</title><link rel="apple-touch-icon" href="/assets/icon.svg"><link rel="icon" href="/assets/icon.svg"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" as="font" type="font/ttf" href="/assets/fonts/oswald.ttf" crossorigin><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/app.css"><link rel="stylesheet" href="/assets/studio.css"><link rel="stylesheet" href="/assets/palette.css"><link rel="stylesheet" href="/assets/industrial.css"></head><body class="studio">
+<div class="studio-bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#main">К содержанию</a>
+<header><span class="brand"><span class="brand-tx"><b>ОАО «ПОЛЕСЬЕ»</b><i>Будущее создаём сегодня · Студия</i></span></span><a class="ts-link" href="/techsheet" aria-label="Технологический лист крашения"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12h7M9 16h5"/></svg><span class="ts-t">Техлист</span></a><button class="sig-toggle" type="button" data-on="1" aria-pressed="true" aria-label="Сигналы: вибрация и звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="sig-w" d="M4 9v6h3l5 4V5L7 9H4z"/><path class="sig-w" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="sig-x" d="M4 9v6h3l5 4V5L7 9H4z"/><path class="sig-x" d="M16 9l5 6M21 9l-5 6"/></svg><span class="sig-t">Сигнал вкл</span></button><button class="cmdk" type="button" aria-label="Поиск по сайту (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><span class="cmdk-t">Поиск</span><kbd>Ctrl K</kbd></button><nav aria-label="Навигация студии"><a href="/">На сайт</a><a href="/programs">Программы</a><a href="/calc">Калькулятор</a><a href="/techsheet">Техлист</a><a href="/admin">Рецептуры</a><button class="navbtn" data-act="logout">Выйти</button></nav></header>
+<main id="main">
+<section id="gate" class="panelbox"><h1>Вход в студию</h1><p class="muted">Доступ для сотрудников химической лаборатории</p><form id="lf" novalidate><label>Логин<input id="u" autocomplete="username"></label><label>Пароль<input id="p" type="password" autocomplete="current-password"></label><p class="cta"><button class="btn">Войти</button></p><p id="err" class="err" role="alert"></p></form></section>
+<div id="app" hidden>
+<div class="stabs" id="tabs" role="tablist" aria-label="Разделы студии"></div>
+<div class="ctl" id="ctl" role="region" aria-label="Панель управления">
+ <div class="c"><span>Поиск</span><input type="search" data-ctl="q" placeholder="партия, тон, химикат…" aria-label="Поиск"></div>
+ <div class="c"><span>Аппарат</span><select data-ctl="machine" aria-label="Аппарат"></select></div>
+ <div class="c"><span>Статус / категория</span><select data-ctl="status" aria-label="Статус"></select></div>
+ <div class="c"><span>Период</span><select data-ctl="period" aria-label="Период"><option value="7">7 дней</option><option value="30">30 дней</option><option value="90">90 дней</option><option value="all">Всё время</option></select></div>
+ <div class="c"><span>Сортировка</span><select data-ctl="sort" aria-label="Сортировка"></select></div>
+ <div class="c"><span>Плотность</span><div class="row tight"><input type="range" data-ctl="density" min="0" max="2" step="1" aria-label="Плотность строк"><b class="val" data-v="density"></b></div></div>
+ <div class="c"><span>Масштаб</span><div class="row tight"><input type="range" data-ctl="scale" min="90" max="125" step="5" aria-label="Масштаб интерфейса"><b class="val" data-v="scale"></b></div></div>
+ <div class="c"><span>Цель RFT</span><div class="row tight"><input type="range" data-ctl="target" min="70" max="100" step="1" aria-label="Цель RFT"><b class="val" data-v="target"></b></div></div>
+ <div class="c"><span>Акцент</span><input type="color" data-ctl="accent" aria-label="Цвет акцента"></div>
+ <div class="c"><span>Фильтры</span><label class="sw"><input type="checkbox" data-ctl="problem">только проблемные</label></div>
+ <div class="c"><span>Отклик</span><label class="sw"><input type="checkbox" data-ctl="motion" checked>анимации</label></div>
+ <div class="c"><span>Действия</span><div class="row tight"><button class="btn sm ghost" data-act="reset">Сброс</button><button class="btn sm ghost" data-act="randomize">Демо</button><button class="btn sm ghost" data-act="undo">Отменить</button></div></div>
+</div>
+<section class="spanel" id="p-dash" data-p="dash" role="tabpanel" aria-labelledby="tab-dash"></section>
+<section class="spanel" id="p-batches" data-p="batches" role="tabpanel" aria-labelledby="tab-batches"></section>
+<section class="spanel" id="p-defects" data-p="defects" role="tabpanel" aria-labelledby="tab-defects"></section>
+<section class="spanel" id="p-stock" data-p="stock" role="tabpanel" aria-labelledby="tab-stock"></section>
+<section class="spanel" id="p-kpi" data-p="kpi" role="tabpanel" aria-labelledby="tab-kpi"></section>
+<section class="spanel" id="p-cat" data-p="cat" role="tabpanel" aria-labelledby="tab-cat"></section>
+<section class="spanel" id="p-notes" data-p="notes" role="tabpanel" aria-labelledby="tab-notes"></section>
+<section class="spanel" id="p-edit" data-p="edit" role="tabpanel" aria-labelledby="tab-edit"></section>
+<section class="spanel" id="p-prog" data-p="prog" role="tabpanel" aria-labelledby="tab-prog"></section>
+<section class="spanel" id="p-valid" data-p="valid" role="tabpanel" aria-labelledby="tab-valid"></section>
+<section class="spanel" id="p-grad" data-p="grad" role="tabpanel" aria-labelledby="tab-grad"></section>
+<section class="spanel" id="p-charts" data-p="charts" role="tabpanel" aria-labelledby="tab-charts"></section>
+<section class="spanel" id="p-rec" data-p="rec" role="tabpanel" aria-labelledby="tab-rec"></section>
+<section class="spanel" id="p-log" data-p="log" role="tabpanel" aria-labelledby="tab-log"></section>
+<section class="spanel" id="p-set" data-p="set" role="tabpanel" aria-labelledby="tab-set"></section>
+</div></main>
+<footer><p>ОАО «Полесье» · Пинск · Студия технолога · данные хранятся локально в браузере</p></footer>
+<div id="scrim"></div><aside id="drawer" role="dialog" aria-modal="true" aria-label="Карточка записи"></aside>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/assets/studio.js"></script><script src="/assets/palette.js"></script><script src="/assets/industrial.js"></script></body></html>
