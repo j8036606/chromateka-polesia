@@ -34,6 +34,15 @@ for(const f of (await fs.readdir('public')).filter(x=>x.endsWith('.html'))){
  s=s.replace(/<form\b([^>]*)>/g,(m,a)=>/\bnovalidate\b/.test(a)?m:'<form'+a+' novalidate>');
  if(!s.includes('speculationrules')&&!/studio|admin|offline|techsheet/.test(f))s=s.replace('</head>',SPEC+'</head>');
  if(!s.includes('name="view-transition"'))s=s.replace('<meta name="theme-color"','<meta name="view-transition" content="same-origin"><meta name="theme-color"');
+ /* FIX-ALL-INJECT */
+ const FT='<p class="ft-status">ОАО «Полесье» · Цех крашения · PWA Offline Ready · 2025</p>';
+ if(s.includes('</footer>')&&!s.includes('ft-status'))s=s.replace('</footer>',FT+'</footer>');
+ if(!s.includes('/assets/hero-clock.js'))s=s.replace('</body>','<script src="/assets/hero-clock.js"></script></body>');
+ if(f==='index.html'){
+  const EMB='<link rel="icon" type="image/svg+xml" href="/assets/polesie-emblem.svg">';
+  s=s.replace(/<link rel="icon" href="\/assets\/polesia-team\.svg"[^>]*>/g,'');
+  if(!s.includes('polesie-emblem.svg'))s=s.replace('</head>',EMB+'</head>');
+ }
  await fs.writeFile('public/'+f,s,'utf8');touched++;
 }
 let sm=await fs.readFile('public/sitemap.xml','utf8');

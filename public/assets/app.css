@@ -6,7 +6,7 @@
    2. Благородная кириллическая пара: Golos Text (текст) + Oswald (дисплей),
      JetBrains Mono (данные), PT Serif (лид) — self-hosted, CSP не нарушается.
    3. Производительность: фон вынесен в фиксированный слой вместо
-     background-attachment:fixed, blur снижен на мобильных, content-visibility.
+     , blur снижен на мобильных, content-visibility.
    4. Микро-взаимодействия: отклик нажатия, подсветка фокуса, живые плитки,
      плавные подчёркивания, аккуратные скроллбары в палитре проекта.
    5. Гармонизация графиков: цвета SVG и легенд переопределяются из токенов,
@@ -468,3 +468,16 @@ body .nt-view code{background:#081915}
   .tiles,.metrics{display:block}
   .tile,.metric{margin-bottom:8px}
 }
+
+/* FIX-ALL-FOOTER BEGIN */
+body footer{position:relative;display:block;width:100%;max-width:1120px;margin:48px auto 0;padding:26px 16px 40px;text-align:center;border-top:0;color:var(--dim);font-size:13px;line-height:1.6}
+body footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#1FA98F66 18%,#E3A21A66 50%,#C42B4566 82%,transparent)}
+body footer p{margin:6px auto;max-width:76ch}
+body footer a{color:var(--turq);text-decoration:none;border-bottom:1px solid transparent;transition:color var(--tf),border-color var(--tf)}
+body footer a:hover{color:var(--amber);border-bottom-color:currentColor}
+body footer .ft-status{margin-top:14px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+body .cx-cell[data-end]{border-color:var(--amber)}
+body .cx-cell[data-end] b{color:var(--amber)}
+@media(max-width:860px){body footer{margin-top:32px;padding:20px 12px 34px}body footer .ft-status{font-size:9.5px;letter-spacing:.1em}}
+@media print{body footer{max-width:none;margin:12px 0 0;padding:8px 0;border-top:1px solid #000}body footer::before{display:none}body footer .ft-status{color:#000}}
+/* FIX-ALL-FOOTER END */
