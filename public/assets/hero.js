@@ -44,13 +44,16 @@ function draw(m){
   for(let t=0;t<=total;t+=60)g+='<line x1="'+sx(t)+'" y1="'+T+'" x2="'+sx(t)+'" y2="'+(H-B)+'" stroke="#ffffff0d"/><text x="'+sx(t)+'" y="'+(H-22)+'" font-size="10" fill="#8f97c9" text-anchor="middle" font-family="monospace">'+t+'</text>';
  }
  let area='M'+sx(0)+' '+sy(20),line='',marks='',flow='';
+ let markRow=0;
  m.segs.forEach(s=>{
   area+=' L'+sx(s.x1)+' '+sy(s.t1);
   line+='<line x1="'+sx(s.x0)+'" y1="'+sy(s.t0)+'" x2="'+sx(s.x1)+'" y2="'+sy(s.t1)+'" stroke="'+s.color+'" stroke-width="'+(s.kind==='ramp'?2.4:3.4)+'" stroke-linecap="round"/>';
   if(s.kind!=='ramp'){
    flow+='<line class="cx-flow" x1="'+sx(s.x0)+'" y1="'+sy(s.t0)+'" x2="'+sx(s.x1)+'" y2="'+sy(s.t1)+'" stroke="#ffffff88" stroke-width="1.6"/>';
-   if(s.x1-s.x0>total*0.045){const cx=sx((s.x0+s.x1)/2);
-    marks+='<text x="'+cx+'" y="'+(sy(s.t0)-9)+'" font-size="10.5" fill="#eef0ff" text-anchor="middle" font-family="monospace">'+s.t0+'°/'+Math.round(s.x1-s.x0)+'′</text><circle cx="'+cx+'" cy="'+sy(s.t0)+'" r="3" fill="'+s.color+'"/>';}
+   if(s.x1-s.x0>total*0.05){const cx=sx((s.x0+s.x1)/2),row=(markRow++)%2,yy=sy(s.t0)-(row?23:9);
+    marks+='<line x1="'+cx+'" y1="'+(sy(s.t0)-4)+'" x2="'+cx+'" y2="'+(yy+3)+'" stroke="#ffffff2e" stroke-width="1"/>'
+     +'<text x="'+cx+'" y="'+yy+'" font-size="10.5" fill="#eef0ff" text-anchor="middle" font-family="monospace">'+s.t0+'°/'+Math.round(s.x1-s.x0)+'′</text>'
+     +'<circle cx="'+cx+'" cy="'+sy(s.t0)+'" r="3.2" fill="'+s.color+'"><title>'+s.name+' · '+s.t0+' °C · '+Math.round(s.x1-s.x0)+' мин</title></circle>';}
   }});
  area+=' L'+sx(total)+' '+sy(0)+' L'+sx(0)+' '+sy(0)+' Z';
  return '<svg class="cx-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Температурный профиль крашения, '+Math.round(total)+' минут">'

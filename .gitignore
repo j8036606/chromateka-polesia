@@ -2,11 +2,7 @@ node_modules
 .env
 .env.local
 .env.*.local
-.git-credentials
-*.pem
-*.key
 .vercel
 *.log
 .DS_Store
 Thumbs.db
-.github/
