@@ -1,5 +1,4 @@
-/* Сборка для Netlify: без сети, без зависимостей, без растеризации.
-   Только маршруты, boot.js, год в подвале и service worker из готового ядра. */
+/* Сборка для Netlify: без сети, без зависимостей, детерминированная. */
 import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
 const has=async p=>{try{await fs.access(p);return true;}catch{return false;}};
@@ -8,16 +7,22 @@ const walk=async(d,base='')=>{let out=[];for(const e of await fs.readdir(d,{with
 async function main(){
  if(!await has('public/index.html'))throw new Error('нет public/index.html — папка сборки пуста');
  const html=(await fs.readdir('public')).filter(f=>f.endsWith('.html'));
- const routes=['# Хроматека Полесья — чистые ссылки (аналог cleanUrls)','/  /index.html  200'];
+ const routes=['# Хроматека Полесья — чистые ссылки','/  /index.html  200'];
  for(const f of html.filter(f=>f!=='index.html').sort())routes.push('/'+f.replace(/\.html$/,'')+'  /'+f+'  200');
  routes.push('','# Серверные функции Netlify','/api/*  /.netlify/functions/:splat  200');
  await fs.writeFile('public/_redirects',routes.join('\n')+'\n','utf8');
  console.log('routes: '+(html.length-1)+' страниц + /api');
- let inj=0;
  const boot=await has('public/assets/boot.js');
- for(const f of html){const p='public/'+f;let s=await fs.readFile(p,'utf8');
-  if(boot&&!s.includes('/assets/boot.js')){s=s.replace('</head>','<script src="/assets/boot.js"></script></head>');await fs.writeFile(p,s,'utf8');inj++;}}
- console.log('boot.js: подключён к '+inj+' новым страницам');
+ const badge=await has('public/assets/host-badge.js');
+ let inj=0,injb=0;
+ for(const f of html){
+  const p='public/'+f;let s=await fs.readFile(p,'utf8');const before=s;
+  if(boot&&!s.includes('/assets/boot.js'))s=s.replace('</head>','<script src="/assets/boot.js"></script></head>');
+  if(badge&&!s.includes('/assets/host-badge.js'))s=s.replace('</body>','<script src="/assets/host-badge.js"></script></body>');
+  if(s!==before){await fs.writeFile(p,s,'utf8');inj++;}
+  if(badge&&s.includes('/assets/host-badge.js'))injb++;
+ }
+ console.log('boot.js: правок '+inj+' · host-badge.js на '+injb+' страницах');
  const Y=String(new Date().getFullYear());let yf=0;
  for(const f of html){const p='public/'+f;let s=await fs.readFile(p,'utf8');const b=s;
   s=s.replace(/<span([^>]*\bdata-year\b[^>]*)>[^<]*<\/span>/g,(m,a)=>'<span'+a+'>'+Y+'</span>');
@@ -36,7 +41,7 @@ async function main(){
    +'const PRECACHE='+JSON.stringify(PRE)+';\n'
    +'const ALIASES='+JSON.stringify(AL)+';\n'+core,'utf8');
   console.log('sw.js: chromateka-'+h+' · прекэш '+PRE.length+' + '+AL.length+' алиасов');
- }else console.log('sw.js: ядро не найдено, оставлен существующий');
+ }
  console.log('NETLIFY BUILD OK');
 }
 main().catch(e=>{console.error('NETLIFY BUILD FAIL: '+e.message);process.exit(1);});

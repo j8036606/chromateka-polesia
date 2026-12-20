@@ -504,3 +504,7 @@ footer [data-year]{font-variant-numeric:tabular-nums}
 /* Единая строка копирайта в подвале всех страниц */
 .foot-copy{margin:6px 0 0;font-size:12.5px;color:var(--dim)}
 .foot-copy [data-year]{font-variant-numeric:tabular-nums}
+/* Бейдж хостинга: страховка на уровне стилей */
+[data-netlify-badge],#netlify-badge,.netlify-badge,.netlify-powered,
+a[href*="netlify.com"][class*="badge"],iframe[src*="netlify-badge"]{display:none!important}
+html.host-badge-off body{padding-bottom:env(safe-area-inset-bottom,0)}
