@@ -1,0 +1,24 @@
+# Хроматека Полесья — чистые ссылки (аналог cleanUrls на Vercel)
+/  /index.html  200
+/admin  /admin.html  200
+/article-aktivnye-krasiteli  /article-aktivnye-krasiteli.html  200
+/article-defekty-krasheniya  /article-defekty-krasheniya.html  200
+/article-energiya  /article-energiya.html  200
+/article-kontrol-kachestva  /article-kontrol-kachestva.html  200
+/article-kontrollery  /article-kontrollery.html  200
+/article-raschet-doz  /article-raschet-doz.html  200
+/article-voda-i-stoki  /article-voda-i-stoki.html  200
+/articles  /articles.html  200
+/calc  /calc.html  200
+/glossary  /glossary.html  200
+/lab  /lab.html  200
+/machines  /machines.html  200
+/offline  /offline.html  200
+/program9  /program9.html  200
+/programs  /programs.html  200
+/recipes  /recipes.html  200
+/studio  /studio.html  200
+/techsheet  /techsheet.html  200
+
+# Серверные функции Netlify
+/api/*  /.netlify/functions/:splat  200

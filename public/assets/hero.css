@@ -48,3 +48,5 @@
 }
 @media(prefers-reduced-motion:reduce){.cx-flow{animation:none}}
 @media print{.console{break-inside:avoid}.cx-panel{display:none}.cx-svg{background:#fff;border:1px solid #000}}
+/* Формулы химикатов не приводятся к капсу (hero.css грузится после app.css) */
+.cx-cell span{text-transform:none;letter-spacing:.12em}
