@@ -1,6 +1,6 @@
-process.env.AUTH_SECRET='test-secret-long-enough-123456';
+process.env.AUTH_SECRET=require('node:crypto').randomBytes(24).toString('hex');
 process.env.ADMIN_USER='admin';
-process.env.ADMIN_PASS='test-pass-123';
+process.env.ADMIN_PASS='p-'+require('node:crypto').randomBytes(8).toString('hex');
 let bad=0;
 const ok=(c,m)=>{if(!c)bad++;console.log((c?'OK   ':'FAIL ')+m);};
 const {adapt}=await import('../netlify/functions/_adapter.mjs');
@@ -18,7 +18,7 @@ const mej=await me.json();
 ok(mej.auth===false,'me: без входа auth=false');
 const bad1=await call('login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({user:'admin',pass:'wrong'})});
 ok(bad1.status===401,'POST /api/login неверный пароль → 401');
-const good=await call('login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({user:'admin',pass:'test-pass-123'})});
+const good=await call('login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({user:'admin',pass:process.env.ADMIN_PASS})});
 ok(good.status===200,'POST /api/login верный пароль → 200');
 ok(!!good.headers.get('set-cookie'),'login: выдан cookie сессии');
 const ag=await call('agent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q:'сколько соли для тёмного тона',history:[]})});

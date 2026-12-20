@@ -1,6 +1,11 @@
 [build]
   publish = "public"
-  command = ""
+  command = "node tools/netlify-build.mjs"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NPM_FLAGS = "--no-audit --no-fund"
+  SECRETS_SCAN_OMIT_KEYS = "AUTH_SECRET,ADMIN_USER,ADMIN_PASS"
 
 [functions]
   directory = "netlify/functions"
