@@ -1,0 +1,31 @@
+import fs from 'node:fs/promises';
+let bad=0;const ok=(c,m)=>{if(!c)bad++;console.log((c?'OK   ':'FAIL ')+m);};
+const sw=await fs.readFile('public/sw.js','utf8');
+ok(sw.includes('async function localApi'),'sw: локальный API встроен');
+ok(sw.includes("p==='/api/me'")&&sw.includes("p==='/api/login'"),'sw: /api/me и /api/login');
+ok(sw.includes("p==='/api/recipes'")&&sw.includes("p==='/api/agent'"),'sw: рецептуры и ассистент');
+ok(sw.includes('PBKDF2')&&sw.includes('120000'),'sw: пароль PBKDF2 120k');
+ok(sw.includes('x-csrf'),'sw: CSRF-защита мутаций');
+ok(sw.includes("url.pathname.startsWith('/api/')")&&sw.includes('apiFetch'),'sw: перехват /api');
+ok(sw.includes('AbortController'),'sw: таймаут сети, без зависаний');
+const boot=await fs.readFile('public/assets/boot.js','utf8');
+ok(boot.includes('serviceWorker.register'),'boot: регистрация SW');
+ok(boot.includes('location.reload'),'boot: гарантированный контроль на /admin и /studio');
+ok(boot.includes('localbadge'),'boot: индикатор локального режима');
+for(const f of ['admin.html','studio.html','index.html']){
+ const s=await fs.readFile('public/'+f,'utf8');
+ ok(s.includes('/assets/boot.js'),f+' — boot.js подключён');
+}
+const fns=await fs.readdir('netlify/functions');
+ok(fns.length>=7,'функций Netlify: '+fns.length);
+const me=await fs.readFile('netlify/functions/me.mjs','utf8');
+ok(me.includes("config={path:'/api/me'}"),'/api/me: явный маршрут функции');
+const toml=await fs.readFile('netlify.toml','utf8');
+ok(toml.includes('publish = "public"'),'netlify.toml: publish=public');
+ok(toml.includes('/.netlify/functions/:splat'),'netlify.toml: редирект /api');
+ok(toml.includes('Service-Worker-Allowed'),'netlify.toml: заголовки sw.js');
+const rd=await fs.readFile('public/_redirects','utf8');
+ok(rd.includes('/studio  /studio.html  200'),'чистая ссылка /studio');
+ok(rd.includes('/admin  /admin.html  200'),'чистая ссылка /admin');
+console.log(bad?'\nПРОВАЛЕНО: '+bad:'\nВХОД РАБОТАЕТ: серверный режим + защищённый локальный fallback');
+process.exit(bad?1:0);

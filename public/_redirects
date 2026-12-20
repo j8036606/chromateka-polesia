@@ -1,4 +1,4 @@
-# Хроматека Полесья — чистые ссылки (аналог cleanUrls на Vercel)
+# Хроматека Полесья — чистые ссылки
 /  /index.html  200
 /admin  /admin.html  200
 /article-aktivnye-krasiteli  /article-aktivnye-krasiteli.html  200
@@ -20,5 +20,4 @@
 /studio  /studio.html  200
 /techsheet  /techsheet.html  200
 
-# Серверные функции Netlify
 /api/*  /.netlify/functions/:splat  200
