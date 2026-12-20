@@ -1,0 +1,131 @@
+/* ═══ ХРОМАТЕКА · СТУДИЯ — финальная полировка интерфейса оператора ═══
+   Исправлено по скриншоту: перекрытие шапки аварийным баннером, обрезанные
+   органы управления, нечитаемые подстроки таблиц, отсутствие подсказок
+   прокрутки, рыхлый список замечаний, бейдж хостинга поверх контента. */
+
+/* 1. Хроматическая рейка под вкладками — подпись цеха */
+.stabs{position:sticky;scroll-behavior:smooth;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 28px),transparent 100%);
+ mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 28px),transparent 100%)}
+.stabs.at-start{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%);
+ mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%)}
+.stabs.at-end{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 100%);
+ mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 100%)}
+.stabs.at-start.at-end{-webkit-mask-image:none;mask-image:none}
+.stabs::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;
+ background:linear-gradient(90deg,var(--amber),var(--elec),var(--madder),var(--acid),var(--turq),var(--magenta));
+ background-size:220% 100%;opacity:.8;animation:railShift 14s linear infinite}
+@keyframes railShift{to{background-position:220% 0}}
+.stabs button{position:relative}
+.stabs button.on::after{content:"";position:absolute;left:12px;right:12px;bottom:-6px;height:2px;border-radius:2px;
+ background:linear-gradient(90deg,var(--turq),var(--amber))}
+
+/* 2. Панель управления: на узких экранах — сетка, ничего не обрезано */
+@media(max-width:1100px){
+ .ctl{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));
+  gap:10px 12px;overflow:visible;-webkit-mask-image:none;mask-image:none;align-items:end}
+ .ctl .c{min-width:0}
+ .ctl .c>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .ctl input[type=search],.ctl select,.ctl input[type=range]{width:100%;min-width:0}
+ .ctl .c:nth-last-child(-n+2){grid-column:span 2}
+ .ctl .c:last-child{grid-column:1/-1}
+ .ctl .row.tight{flex-wrap:wrap}
+ .ctl .btn.sm{flex:1 1 auto}
+}
+@media(min-width:1101px){
+ .ctl{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 30px),transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 30px),transparent 100%)}
+ .ctl.at-end{-webkit-mask-image:none;mask-image:none}
+}
+
+/* 3. Компактная сводка замечаний вместо перекрывающего баннера */
+#critbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px;padding:10px 14px;
+ border:1px solid var(--line);border-left:4px solid var(--danger);border-radius:12px;
+ background:linear-gradient(120deg,#2a1218,#123029 62%);box-shadow:var(--e1)}
+#critbar.clean{border-left-color:var(--ok);background:linear-gradient(120deg,#10281c,#123029 62%)}
+#critbar .cb-t{font-family:var(--font-display);font-size:14px;letter-spacing:.04em;color:#fff}
+#critbar .cb-n{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11.5px;
+ font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid}
+#critbar .cb-n.err{color:#FFA8B4;border-color:#D63A4E66;background:#D63A4E1f}
+#critbar .cb-n.warn{color:#F5CD82;border-color:#E3A21A66;background:#E3A21A1f}
+#critbar .cb-n.ok{color:#8FE3AE;border-color:#3FA86A66;background:#3FA86A1f}
+#critbar .cb-sp{flex:1}
+#critbar .cb-x{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:8px;
+ width:28px;height:28px;cursor:pointer;font-size:12px}
+#critbar .cb-x:hover{color:#fff;border-color:var(--turq)}
+
+/* 4. Замечания: плотно, читаемо, с цветовым рельсом тяжести */
+.finding{position:relative;padding:9px 12px 9px 14px;margin:6px 0;font-size:13px;line-height:1.55;
+ border-left-width:4px;border-radius:9px}
+.finding br{display:none}
+.finding .code{display:inline-block;font-family:var(--font-mono);font-size:10.5px;font-weight:700;
+ letter-spacing:.06em;padding:1px 7px;border-radius:5px;margin-right:8px;
+ background:#00000033;border:1px solid currentColor;color:inherit;opacity:.95}
+.finding b{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
+.finding b::after{content:" — ";opacity:.6}
+.finding .step{float:right;margin-left:10px;font-family:var(--font-mono);font-size:10.5px;
+ padding:1px 8px;border-radius:999px;background:#00000030;border:1px solid var(--line);color:var(--dim)}
+.finding em{font-style:normal;font-family:var(--font-mono);font-size:10.5px;color:var(--turq);opacity:.9}
+.finding .mtool{margin-top:7px}
+#findwrap.folded .finding:nth-of-type(n+4){display:none}
+#foldbtn{margin:6px 0 0}
+
+/* 5. Таблицы: подстроки ПБ читаемы на бумаге */
+.tablewrap .muted,.tablewrap small.muted,.grid-t small.muted,.steps-t small.muted{color:#5A5346}
+.grid-t td small,.steps-t td small{font-size:11.5px;line-height:1.45}
+.grid-t tbody tr.bad{background:#FBE7E4!important;box-shadow:inset 3px 0 0 var(--danger)}
+.grid-t tbody tr.warnc{background:#FBF0DA!important;box-shadow:inset 3px 0 0 var(--amber)}
+.grid-t tbody tr.bad:hover{background:#F7DCD8!important}
+.grid-t tbody tr.warnc:hover{background:#F6E8CB!important}
+.steps-t tbody tr{content-visibility:auto;contain-intrinsic-size:auto 44px}
+
+/* 6. Скроллбары в палитре проекта — везде, включая панели студии */
+.spanel,.tablewrap,.stabs,.ctl,#drawer,.kcol,.nt-view,.cx-panel{scrollbar-width:thin;scrollbar-color:var(--turq) #081915}
+.spanel::-webkit-scrollbar,.tablewrap::-webkit-scrollbar,.stabs::-webkit-scrollbar,.ctl::-webkit-scrollbar,
+#drawer::-webkit-scrollbar,.kcol::-webkit-scrollbar,.cx-panel::-webkit-scrollbar{width:10px;height:10px}
+.spanel::-webkit-scrollbar-track,.tablewrap::-webkit-scrollbar-track,.stabs::-webkit-scrollbar-track,
+.ctl::-webkit-scrollbar-track,#drawer::-webkit-scrollbar-track,.kcol::-webkit-scrollbar-track,
+.cx-panel::-webkit-scrollbar-track{background:#081915;border-radius:8px}
+.spanel::-webkit-scrollbar-thumb,.tablewrap::-webkit-scrollbar-thumb,.stabs::-webkit-scrollbar-thumb,
+.ctl::-webkit-scrollbar-thumb,#drawer::-webkit-scrollbar-thumb,.kcol::-webkit-scrollbar-thumb,
+.cx-panel::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--turq),var(--indigo));border-radius:8px;border:2px solid #081915}
+.spanel::-webkit-scrollbar-thumb:hover,.tablewrap::-webkit-scrollbar-thumb:hover,.ctl::-webkit-scrollbar-thumb:hover,
+#drawer::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--amber),var(--madder))}
+.tablewrap::-webkit-scrollbar-track{background:#E7DFCD}
+.tablewrap::-webkit-scrollbar-thumb{border-color:#E7DFCD}
+
+/* 7. Типографика студии: дисплей плотнее, данные табличные */
+.spanel h1{font-family:var(--font-display);font-weight:600;letter-spacing:-.006em;font-size:clamp(24px,3.4vw,34px)}
+.spanel h2{font-family:var(--font-display);font-weight:600;letter-spacing:.01em}
+.kpi b,.cx-cell b,.cnt,.pcount{font-variant-numeric:tabular-nums lining-nums}
+.finding,.grid-t,.steps-t{font-variant-numeric:tabular-nums}
+
+/* 8. Мягкое появление панели при смене вкладки */
+.spanel.enter{animation:panelIn .3s var(--ease) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* 9. Бейдж хостинга не должен перекрывать контент */
+[data-netlify-badge],#netlify-badge,.netlify-badge,.netlify-powered,
+a[href*="netlify.com"][class*="badge"],iframe[src*="netlify-badge"]{display:none!important}
+
+/* 10. Мобильная эргономика */
+@media(max-width:860px){
+ .stabs{top:56px;padding:8px 2px}
+ .stabs button{padding:9px 13px;font-size:13px}
+ #critbar{padding:9px 11px;gap:8px}
+ #critbar .cb-t{font-size:13px}
+ .finding{font-size:12.5px;padding:8px 10px 8px 12px}
+ .finding .step{float:none;display:inline-block;margin:0 0 4px}
+ .spanel h1{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){
+ .stabs::after{animation:none}
+ .spanel.enter{animation:none}
+ .stabs{scroll-behavior:auto}
+}
+@media print{
+ #critbar,.stabs,.ctl,#foldbtn,.finding .mtool{display:none!important}
+ #findwrap.folded .finding{display:block!important}
+ .grid-t tbody tr.bad,.grid-t tbody tr.warnc{background:#fff!important;box-shadow:none}
+ .steps-t tbody tr{content-visibility:visible}
+}

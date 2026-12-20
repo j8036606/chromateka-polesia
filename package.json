@@ -6,7 +6,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "node tools/fonts.mjs && node tools/pwa-icons.mjs && node build.mjs && node tools/build-home.mjs && node tools/build-programs.mjs && node tools/build9.mjs && node tools/build-techsheet.mjs && node tools/build-search.mjs && node tools/postbuild.mjs && node tools/build-sw.mjs && node tools/fix-year.mjs && node tools/netlify-routes.mjs && node tools/inject-boot.mjs",
+    "build": "node tools/fonts.mjs && node tools/pwa-icons.mjs && node build.mjs && node tools/build-home.mjs && node tools/build-programs.mjs && node tools/build9.mjs && node tools/build-techsheet.mjs && node tools/build-search.mjs && node tools/postbuild.mjs && node tools/build-sw.mjs && node tools/fix-year.mjs && node tools/netlify-routes.mjs && node tools/inject-boot.mjs && node tools/inject-polish.mjs",
     "dev": "node dev-server.mjs",
     "start": "node server.mjs",
     "check": "node tools/check.mjs",
