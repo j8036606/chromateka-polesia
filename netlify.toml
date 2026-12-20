@@ -1,0 +1,9 @@
+# Plain Node.js static-site generator (no framework, no npm dependencies).
+# The build scripts write the finished site into public/.
+[build]
+  command = "npm run build"
+  publish = "public"
+
+[build.environment]
+  # Matches the Node version used by the project's CI and Dockerfile (package.json requires >=20).
+  NODE_VERSION = "22"
